@@ -67,11 +67,6 @@ async def async_setup_entry(
                                             True: device.PurifierMode.ON,
                                         }))
 
-    # Fresh air (新风) on/off. Gated by capability since it's a B5 feature.
-    if hasattr(device, "fresh_air") and getattr(device, "supports_fresh_air", False):
-        entities.append(MideaSwitch(coordinator, "fresh_air",
-                                    entity_category=EntityCategory.CONFIG))
-
     # Extended classic-protocol toggles. Most have no capability bit, so we
     # create them disabled-by-default and let users enable the ones their unit
     # actually supports.

@@ -1,6 +1,9 @@
 {
   "domain": "midea_ac",
   "name": "Midea Smart AC",
+  "categories": [
+    "climate"
+  ],
   "codeowners": [
     "@gilbertorconde"
   ],
@@ -13,8 +16,7 @@
     "msmart"
   ],
   "requirements": [
-    "msmart-ng @ git+https://github.com/gilbertorconde/midea-msmart.git@main",
-    "pyyaml"
+    "msmart-ng @ git+https://github.com/gilbertorconde/midea-msmart.git@2026.12.0"
   ],
-  "version": "2026.9.0"
+  "version": "2026.12.0"
 }

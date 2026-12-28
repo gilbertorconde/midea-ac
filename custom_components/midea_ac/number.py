@@ -47,13 +47,6 @@ async def async_setup_entry(
     if hasattr(device, "off_timer"):
         entities.append(MideaPowerOffTimerNumber(coordinator))
 
-    # Fresh air (新风) fan speed. Capability-gated, so enabled when supported.
-    if hasattr(device, "fresh_air_fan_speed") and getattr(device, "supports_fresh_air", False):
-        entities.append(MideaPropertyNumber(
-            coordinator, "fresh_air_fan_speed",
-            native_min=0, native_max=100, native_step=1,
-            unit=PERCENTAGE))
-
     # Cosy/comfort sleep curve level (0-3). No capability bit, disabled-by-default.
     if hasattr(device, "cosy_sleep_mode"):
         entities.append(MideaPropertyNumber(
@@ -182,7 +175,8 @@ class MideaFanSpeedNumber(MideaCoordinatorEntity, NumberEntity):
         return self._step_size
 
     @property
-    def native_value(self) -> float:
+    def native_value(self) -> float | None:
+        """Return a manual speed, excluding protocol values such as Auto."""
 
         speed = self._device.fan_speed
 
@@ -190,12 +184,18 @@ class MideaFanSpeedNumber(MideaCoordinatorEntity, NumberEntity):
         if isinstance(speed, self._device.FanSpeed):
             speed = speed.value
 
+        # Auto is a protocol sentinel, not a percentage. Keep the number
+        # writable so a manual speed can still be selected from Auto.
+        if not self.native_min_value <= speed <= self.native_max_value:
+            return None
+
         return speed
 
     async def async_set_native_value(self, value: float) -> None:
         """Set a new fan speed value."""
 
-        self._device.fan_speed = value
+        # Number services pass floats, but custom fan speeds must be integers.
+        self._device.fan_speed = round(value)
 
         # Apply via the coordinator
         await self.coordinator.apply()

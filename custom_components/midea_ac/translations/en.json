@@ -150,6 +150,16 @@
           "description": "Whether follow me should be enabled."
         }
       }
+    },
+    "send_follow_me_temperature": {
+      "name": "Send follow me temperature",
+      "description": "Send an external follow me temperature.",
+      "fields": {
+        "temperature": {
+          "name": "Temperature",
+          "description": "Temperature to use for follow me function."
+        }
+      }
     }
   },
   "entity": {
@@ -243,9 +253,6 @@
       "power_off_timer": {
         "name": "Power-off timer"
       },
-      "fresh_air_fan_speed": {
-        "name": "Fresh air fan speed"
-      },
       "cosy_sleep_mode": {
         "name": "Cosy sleep level"
       }
@@ -259,6 +266,14 @@
           "aux_only": "Aux only",
           "on": "On",
           "auto": "Auto"
+        }
+      },
+      "breeze_away_direction": {
+        "name": "Breeze away direction",
+        "state": {
+          "off": "Off",
+          "up": "Up",
+          "down": "Down"
         }
       },
       "cascade": {
@@ -411,9 +426,6 @@
       "purifier": {
         "name": "Purifier"
       },
-      "fresh_air": {
-        "name": "Fresh air"
-      },
       "power_save": {
         "name": "Power save"
       },
@@ -441,6 +453,11 @@
       "pmv": {
         "name": "PMV comfort"
       }
+    }
+  },
+  "exceptions": {
+    "invalid_follow_me_temperature": {
+      "message": "Invalid follow me temperature {temperature} °C. Temperature must be within {min_temperature} to {max_temperature} °C."
     }
   }
 }
